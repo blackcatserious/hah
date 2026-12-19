@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+const submissionPath = "/__forms.html";
+
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
 declare global {
@@ -36,7 +38,7 @@ export default function InstitutionalEnquiryForm() {
     });
 
     try {
-      const response = await fetch("/__forms.html", {
+      const response = await fetch(submissionPath, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: body.toString(),
@@ -63,6 +65,7 @@ export default function InstitutionalEnquiryForm() {
       className="form"
       name="institutional-enquiry"
       method="POST"
+      action={submissionPath}
       data-netlify="true"
       data-netlify-honeypot="bot-field"
       onSubmit={handleSubmit}
